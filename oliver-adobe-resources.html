@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Adobe Resources</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #FA0F00;
+    --dark: #1a1a1a;
+    --mid: #2e2e2e;
+    --light: #f5f4f0;
+    --muted: #888;
+    --card: #242424;
+    --border: rgba(255,255,255,0.07);
+    --accent: #FF6B35;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--light);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(135deg, #FA0F00 0%, #c80000 100%);
+    padding: 52px 20px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 40px;
+    width: 140px; height: 140px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 50%;
+  }
+  .logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+  header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Search */
+  .search-wrap {
+    padding: 16px 16px 8px;
+    position: sticky;
+    top: 0;
+    background: var(--dark);
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--mid);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px 12px 40px;
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+  }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-icon {
+    position: absolute;
+    left: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    font-size: 16px;
+  }
+  .search-wrap { position: relative; padding: 16px 16px 8px; }
+
+  /* Sections */
+  .section {
+    margin: 16px 0 0;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .section-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    flex: 1;
+  }
+  .section-chevron {
+    color: var(--muted);
+    font-size: 12px;
+    transition: transform 0.2s;
+  }
+  .section.collapsed .section-chevron { transform: rotate(-90deg); }
+  .section.collapsed .items-wrap { display: none; }
+
+  .items-wrap {
+    padding: 0 12px;
+  }
+  .item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s, transform 0.1s;
+    -webkit-touch-callout: none;
+  }
+  .item:active {
+    background: #2f2f2f;
+    transform: scale(0.98);
+  }
+  .item-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(250,15,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    border: 1px solid rgba(250,15,0,0.2);
+  }
+  .item-content { flex: 1; min-width: 0; }
+  .item-name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--light);
+  }
+  .item-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .item-arrow {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  /* contact badge */
+  .badge {
+    display: inline-block;
+    background: rgba(250,15,0,0.15);
+    border: 1px solid rgba(250,15,0,0.3);
+    color: #ff7a72;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* no results */
+  #no-results {
+    display: none;
+    text-align: center;
+    color: var(--muted);
+    padding: 40px 20px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Adobe Enterprise</div>
+  <h1>Resources Hub</h1>
+  <p>AMER Sales &amp; Marketing Quick Links</p>
+</header>
+
+<div class="search-wrap">
+  <span class="search-icon">🔍</span>
+  <input type="search" id="search" placeholder="Search resources…" oninput="filterItems()">
+</div>
+
+<div id="content">
+
+<!-- SECTION: Corporate -->
+<div class="section" id="sec-corporate">
+  <div class="section-header" onclick="toggleSection('sec-corporate')">
+    <div class="section-dot"></div>
+    <div class="section-title">Adobe Corporate</div>
+    <span class="section-chevron">▾</span>
+  </div>
+  <div class="items-wrap">
+    <div class="item" data-name="Company Events Calendar"><div class="item-icon">📅</div><div class="item-content"><div class="item-name">Company Events Calendar</div><div class="item-sub">PDF &amp; Power BI version</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Company Holiday Calendar"><div class="item-icon">🎉</div><div class="item-content"><div class="item-name">Company Holiday Calendar</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Online Subscriptions"><div class="item-icon">🔗</div><div class="item-content"><div class="item-name">Online Subscriptions</div><div class="item-sub">Including BuiltWith</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="My Adobe Reimbursements"><div class="item-icon">💸</div><div class="item-content"><div class="item-name">My Adobe Reimbursements</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Adobe Awardco"><div class="item-icon">🏆</div><div class="item-content"><div class="item-name">Adobe Awardco</div><div class="item-sub">+ FAQ</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Best Practices"><div class="item-icon">✅</div><div class="item-content"><div class="item-name">Best Practices</div><div class="item-sub">Internal Ecosystem Alignment</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="FY26 AMER Enterprise Roles Responsibilities"><div class="item-icon">👥</div><div class="item-content"><div class="item-name">FY26 AMER Enterprise Roles &amp; Responsibilities</div></div><span class="item-arrow">›</span></div>
+  </div>
+</div>
+
+<!-- SECTION: Marketing & Events -->
+<div class="section" id="sec-marketing">
+  <div class="section-header" onclick="toggleSection('sec-marketing')">
+    <div class="section-dot" style="background:#FF6B35"></div>
+    <div class="section-title">Marketing, Events &amp; Swag</div>
+    <span class="section-chevron">▾</span>
+  </div>
+  <div class="items-wrap">
+    <div class="item" data-name="ABM Lead Benjamin Frederick"><div class="item-icon">🎯</div><div class="item-content"><div class="item-name">ABM Lead — Benjamin Frederick</div><div class="item-sub">For accounts</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="AMER Enterprise Marketing SharePoint"><div class="item-icon">📂</div><div class="item-content"><div class="item-name">AMER Enterprise Marketing SharePoint</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Global Enterprise Marketing SharePoint"><div class="item-icon">📂</div><div class="item-content"><div class="item-name">Global Enterprise Marketing SharePoint</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Executive Forum SharePoint"><div class="item-icon">📂</div><div class="item-content"><div class="item-name">Executive Forum SharePoint</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Third Party Events SharePoint"><div class="item-icon">📂</div><div class="item-content"><div class="item-name">Third Party Events SharePoint</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Sports Marketing"><div class="item-icon">🏟️</div><div class="item-content"><div class="item-name">Sports Marketing</div><div class="badge">dxsprtmkhelp@adobe.com</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="eTeam Meeting Request Form Executive"><div class="item-icon">📝</div><div class="item-content"><div class="item-name">eTeam Meeting Request Form</div><div class="item-sub">Executive Sales Strategy</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Executive Assistants Directory"><div class="item-icon">📋</div><div class="item-content"><div class="item-name">Executive Assistants Directory</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Experience Makers Bootcamps Arden Reed"><div class="item-icon">🚀</div><div class="item-content"><div class="item-name">Experience Makers Bootcamps</div><div class="badge">areed@adobe.com</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Weekly Express Page Amy Kreider Marketing"><div class="item-icon">📰</div><div class="item-content"><div class="item-name">Weekly Express Page</div><div class="item-sub">From Amy Kreider</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Enterprise Marketing Newsletters"><div class="item-icon">✉️</div><div class="item-content"><div class="item-name">Enterprise Marketing Newsletters</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Q2 Events Registrations List"><div class="item-icon">📋</div><div class="item-content"><div class="item-name">Q2 Events Registrations List</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Account Engagement Hub"><div class="item-icon">📊</div><div class="item-content"><div class="item-name">Account Engagement Hub</div><div class="item-sub">+ User guide &amp; Event Engagement Tab</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Summit 2026 Registration Session Catalog Mike Stiles"><div class="item-icon">🌟</div><div class="item-content"><div class="item-name">Summit 2026</div><div class="item-sub">Registration · Sessions · Essentials</div><div class="badge">mstiles@adobe.com</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Summit Event Hub Tools Replays Dashboard"><div class="item-icon">🎬</div><div class="item-content"><div class="item-name">Summit Event Hub</div><div class="item-sub">Tools · Replays · Post-Event Dashboards</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Solution Led Marketing Hub Calendar Events"><div class="item-icon">💡</div><div class="item-content"><div class="item-name">Solution Led Marketing Hub</div><div class="item-sub">+ Events Calendar</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Adobe Internal Store Swag Holly Wanless"><div class="item-icon">🎁</div><div class="item-content"><div class="item-name">Adobe Internal Store (no charge)</div><div class="item-sub">Holly Wanless — Sr Marketing Manager</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Adobe External Store Swag"><div class="item-icon">🛍️</div><div class="item-content"><div class="item-name">Adobe External Store (charge)</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Gifts Hospitality Policy Disclosure"><div class="item-icon">📜</div><div class="item-content"><div class="item-name">Gifts &amp; Hospitality Policy</div><div class="item-sub">+ Disclosure Tool</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Demo Hub Group Demo Program Consensus"><div class="item-icon">🖥️</div><div class="item-content"><div class="item-name">Demo Hub &amp; Programs</div><div class="item-sub">Group Demos · Consensus · POCs · Custom</div><div class="badge">demo@adobe.com</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Webinars DX Demand Calendar Airtable"><div class="item-icon">📡</div><div class="item-content"><div class="item-name">Webinars</div><div class="item-sub">DX Demand · Calendar (SP &amp; Airtable)</div></div><span class="item-arrow">›</span></div>
+  </div>
+</div>
+
+<!-- SECTION: Onboarding & Career -->
+<div class="section" id="sec-onboarding">
+  <div class="section-header" onclick="toggleSection('sec-onboarding')">
+    <div class="section-dot" style="background:#4A90E2"></div>
+    <div class="section-title">Onboarding &amp; Career</div>
+    <span class="section-chevron">▾</span>
+  </div>
+  <div class="items-wrap">
+    <div class="item" data-name="Inside Adobe"><div class="item-icon">🏠</div><div class="item-content"><div class="item-name">Inside Adobe</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Adobe Learning Manager ALM"><div class="item-icon">🎓</div><div class="item-content"><div class="item-name">Adobe Learning Manager (ALM)</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="ADU Learning Progression Dashboard New Hire Onboarding"><div class="item-icon">📈</div><div class="item-content"><div class="item-name">Enablement Dashboards</div><div class="item-sub">ADU Learning Progression · New Hire Onboarding</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="New Employee Center"><div class="item-icon">👋</div><div class="item-content"><div class="item-name">New Employee Center</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Corporate Card US ADUS"><div class="item-icon">💳</div><div class="item-content"><div class="item-name">Corporate Card</div><div class="item-sub">US/Canada: ADUS 086-ah5-7su</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Cost Center AE FLM Chris"><div class="item-icon">🔢</div><div class="item-content"><div class="item-name">Cost Centers</div><div class="item-sub">AEs: 105618 · FLM (Chris): 105357</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="IT Support Phone Case Logging"><div class="item-icon">🛠️</div><div class="item-content"><div class="item-name">IT Support</div><div class="item-sub">800-866-8006 x64357 · (408) 536-4357</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Bring Your Own Device BYOD Device Management"><div class="item-icon">📱</div><div class="item-content"><div class="item-name">BYOD — Device Management</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Acronyms Brand Center Mentoring Program"><div class="item-icon">📖</div><div class="item-content"><div class="item-name">Acronyms · Brand Center · Mentoring</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="FY26 DX Essentials Adobe Technology Orientation ATO"><div class="item-icon">⚡</div><div class="item-content"><div class="item-name">FY26 DX Essentials &amp; ATO</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Social Media EveryoneSocial Adobe"><div class="item-icon">📲</div><div class="item-content"><div class="item-name">Social Media at Adobe</div><div class="item-sub">EveryoneSocial</div></div><span class="item-arrow">›</span></div>
+  </div>
+</div>
+
+<!-- SECTION: Compensation -->
+<div class="section" id="sec-comp">
+  <div class="section-header" onclick="toggleSection('sec-comp')">
+    <div class="section-dot" style="background:#27AE60"></div>
+    <div class="section-title">Compensation</div>
+    <span class="section-chevron">▾</span>
+  </div>
+  <div class="items-wrap">
+    <div class="item" data-name="Payroll Compensation Comp Plan Pay Calendar"><div class="item-icon">💰</div><div class="item-content"><div class="item-name">Payroll &amp; Pay Calendar</div><div class="item-sub">Comp Plan Support</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="FY26 Fiscal Calendar Goal Sheets Compensation Spot"><div class="item-icon">📆</div><div class="item-content"><div class="item-name">FY26 Fiscal Calendar &amp; Goal Sheets</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Sales Compensation Slack"><div class="item-icon">💬</div><div class="item-content"><div class="item-name">Slack: #ww-global-sales-compensation</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Sales Ops Landing Page DMe DX SKU splits"><div class="item-icon">🗂️</div><div class="item-content"><div class="item-name">Sales Ops Landing Page</div><div class="item-sub">DMe/DX SKU-level splits</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="FY26 OPG Product Hierarchy Incentive Compensation Policies"><div class="item-icon">📊</div><div class="item-content"><div class="item-name">FY26 OPG Product Hierarchy</div><div class="item-sub">Incentive Compensation Policies</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="FY26 Compensation Office Hours AE PS"><div class="item-icon">🕐</div><div class="item-content"><div class="item-name">FY26 Global Comp Office Hours</div><div class="item-sub">DX AE &amp; PS</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Split Deal Policy Double Bubble Coverage GenStudio Holdover"><div class="item-icon">📑</div><div class="item-content"><div class="item-name">Deal &amp; Split Policies</div><div class="item-sub">Split · Double Bubble · GenStudio · Holdover</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="My Attainment Dashboard Business Representation Certification BRC"><div class="item-icon">🎯</div><div class="item-content"><div class="item-name">My Attainment Dashboard &amp; BRC</div><div class="badge">BRC@adobe.com</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Split Agreement Form Comp Case TBH Closed Business"><div class="item-icon">✍️</div><div class="item-content"><div class="item-name">Split Agreement Form</div><div class="item-sub">+ Comp Case for TBH Closed Business</div></div><span class="item-arrow">›</span></div>
+  </div>
+</div>
+
+<!-- SECTION: Travel & Expense -->
+<div class="section" id="sec-travel">
+  <div class="section-header" onclick="toggleSection('sec-travel')">
+    <div class="section-dot" style="background:#9B59B6"></div>
+    <div class="section-title">Travel &amp; Expense</div>
+    <span class="section-chevron">▾</span>
+  </div>
+  <div class="items-wrap">
+    <div class="item" data-name="Adobe Travel and Expense Policy"><div class="item-icon">✈️</div><div class="item-content"><div class="item-name">Travel &amp; Expense Policy</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Travel and Expense Intake Form Questions Help"><div class="item-icon">📝</div><div class="item-content"><div class="item-name">T&amp;E Intake Form</div><div class="item-sub">For questions &amp; help</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="T&E Manager Dashboard"><div class="item-icon">📊</div><div class="item-content"><div class="item-name">T&amp;E Manager Dashboard</div></div><span class="item-arrow">›</span></div>
+  </div>
+</div>
+
+<!-- SECTION: Partners -->
+<div class="section" id="sec-partners">
+  <div class="section-header" onclick="toggleSection('sec-partners')">
+    <div class="section-dot" style="background:#F39C12"></div>
+    <div class="section-title">Partners</div>
+    <span class="section-chevron">▾</span>
+  </div>
+  <div class="items-wrap">
+    <div class="item" data-name="Shareable Team Account List Partners"><div class="item-icon">📋</div><div class="item-content"><div class="item-name">Shareable Team Account List</div><div class="item-sub">For partners who ask</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Master Partner Account Map Spreadsheet Leslie"><div class="item-icon">🗺️</div><div class="item-content"><div class="item-name">Leslie's Master Partner Account Map</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Partner Hub AMER SPP Hub Sammy Dash Denver"><div class="item-icon">🤝</div><div class="item-content"><div class="item-name">Partner Hub</div><div class="item-sub">Sammy Dash — Denver (Regional Partner Manager)</div><div class="badge">amerspphub@adobe.com</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="FY25 Americas Global Partner Coverage Solution Directory"><div class="item-icon">🌐</div><div class="item-content"><div class="item-name">Partner Coverage &amp; Directory</div><div class="item-sub">Americas · Global · Solution Partners</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Partner Marketing Pipeline Driver Newsletter"><div class="item-icon">📰</div><div class="item-content"><div class="item-name">Partner Marketing Pipeline Newsletter</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Cloud Partners AWS Microsoft Azure Marketplace"><div class="item-icon">☁️</div><div class="item-content"><div class="item-name">Cloud Partners (AWS, MSFT)</div><div class="item-sub">Marketplace · Eligibility · Spot Bonus</div><div class="badge">techptnr@adobe.com</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Partner Deal Flow Dynamics Salesforce SFDC Registration"><div class="item-icon">🔄</div><div class="item-content"><div class="item-name">Partner Deal Flow</div><div class="item-sub">Dynamics registration → Salesforce Corp</div></div><span class="item-arrow">›</span></div>
+  </div>
+</div>
+
+<!-- SECTION: Products & Sales Plays -->
+<div class="section" id="sec-products">
+  <div class="section-header" onclick="toggleSection('sec-products')">
+    <div class="section-dot" style="background:#1ABC9C"></div>
+    <div class="section-title">Product Info &amp; Sales Plays</div>
+    <span class="section-chevron">▾</span>
+  </div>
+  <div class="items-wrap">
+    <div class="item" data-name="Field Readiness Main Spot Best Practices Slack"><div class="item-icon">🎽</div><div class="item-content"><div class="item-name">Field Readiness Main Spot</div><div class="item-sub">Tips · Best Practices · Slack integration</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="DX Sales Plays Spot BOM Overview FY26 GTM Video Targeting Guide"><div class="item-icon">🎮</div><div class="item-content"><div class="item-name">DX Sales Plays &amp; FY26 GTM</div><div class="item-sub">BOM · GTM Video · Targeting Guide · ICP · Finder Agent</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="FY26 Verticalized Strategic Sales Play One-Pagers CSC Playbook"><div class="item-icon">📄</div><div class="item-content"><div class="item-name">FY26 Verticalized Sales Play One-Pagers</div><div class="item-sub">+ CSC Organizational Readiness Playbook</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="DMe Sales Plays Spot Adobe in Action Storyboard"><div class="item-icon">🎯</div><div class="item-content"><div class="item-name">DMe Sales Plays &amp; Adobe in Action</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Adobe Experience League"><div class="item-icon">🌐</div><div class="item-content"><div class="item-name">Adobe Experience League</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="Adobe Big Picture recording Slide Deck FY26 Accelerate SKO Replays"><div class="item-icon">🎥</div><div class="item-content"><div class="item-name">Big Picture &amp; SKO Replays</div><div class="item-sub">FY26 Accelerate · Sales Kickoff Replays</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="For Dummies Commerce AEM Marketo AA CJA Workfront AJO CDP decks"><div class="item-icon">📚</div><div class="item-content"><div class="item-name">For Dummies Series</div><div class="item-sub">Commerce · AEM · Marketo · AA/CJA · Workfront · AJO · CDP</div></div><span class="item-arrow">›</span></div>
+    <div class="item" data-name="FY26 Play Product Activate FY25 Launchpad DX GTM Overview"><div class="item-icon">🚀</div><div class="item-content"><div class="item-name">FY26 Play &amp; Product Activate</div><div class="item-sub">+ FY25 Launchpad &amp; DX GTM Overview</div></div><span class="item-arrow">›</span></div>
+  </div>
+</div>
+
+</div><!-- end #content -->
+
+<div id="no-results">No resources found matching your search.</div>
+
+<script>
+function toggleSection(id) {
+  document.getElementById(id).classList.toggle('collapsed');
+}
+
+function filterItems() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  const sections = document.querySelectorAll('.section');
+  let totalVisible = 0;
+
+  sections.forEach(sec => {
+    const items = sec.querySelectorAll('.item');
+    let sectionVisible = 0;
+    items.forEach(item => {
+      const name = (item.dataset.name || '').toLowerCase();
+      const text = item.innerText.toLowerCase();
+      const match = !q || name.includes(q) || text.includes(q);
+      item.style.display = match ? '' : 'none';
+      if (match) sectionVisible++;
+    });
+    sec.style.display = sectionVisible > 0 ? '' : 'none';
+    if (sectionVisible > 0 && q) sec.classList.remove('collapsed');
+    totalVisible += sectionVisible;
+  });
+
+  document.getElementById('no-results').style.display = totalVisible === 0 ? 'block' : 'none';
+}
+</script>
+</body>
+</html>
